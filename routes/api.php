@@ -13,10 +13,11 @@ use Illuminate\Support\Facades\Auth;
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
-   Route::post('/logout',[AuthController::class, 'logout']);
-   Route::get('/user', function (Request $request) {
+    Route::post('/logout',[AuthController::class, 'logout']);
+    Route::get('/user', function (Request $request) {
     return $request->user();
-});
+    });
+    Route::get('/appointments/counts', [AppointmentController::class,'counts']);
     Route::apiResource('roles', RoleController::class);
     Route::apiResource('users', UserController::class);
     Route::apiResource('customers', CustomerController::class);

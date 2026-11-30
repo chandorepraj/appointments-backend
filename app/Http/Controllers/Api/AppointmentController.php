@@ -104,4 +104,15 @@ class AppointmentController extends Controller
             ['message'=>"Appointment deleted successfully"]
         );
     }
+    //appointments count
+    public function counts() 
+    {
+        return response()->json([
+            'total'=>Appointment::count(),
+            'today'=>Appointment::whereDate('appointment_date',today())->count(),
+            'pending'=>Appointment::where('status','Pending')->count(),
+            'completed'=>Appointment::where('status','Completed')->count()
+        ]
+        ); 
+    }
 }
